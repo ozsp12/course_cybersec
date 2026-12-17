@@ -1,0 +1,382 @@
+% Compile a partir da pasta aula_01: latexmk -pdf aula_01.tex
+% Execute python3 analise_autenticacao.py para regenerar os arquivos em assets/.
+\documentclass[11pt,a4paper]{article}
+
+\begin{filecontents*}[overwrite]{\jobname.bib}
+@book{anderson2020,
+  author    = {Anderson, Ross},
+  title     = {Security Engineering: A Guide to Building Dependable Distributed Systems},
+  publisher = {Wiley},
+  edition   = {Third},
+  year      = {2020},
+  url       = {https://www.cl.cam.ac.uk/archive/rja14/book.html}
+}
+@techreport{pascoe2024,
+  author      = {Pascoe, Cherilyn and Quinn, Stephen and Scarfone, Karen},
+  title       = {The {NIST} Cybersecurity Framework ({CSF}) 2.0},
+  institution = {National Institute of Standards and Technology},
+  number      = {CSWP 29},
+  year        = {2024},
+  url         = {https://doi.org/10.6028/NIST.CSWP.29}
+}
+@techreport{kent2006,
+  author      = {Kent, Karen and Souppaya, Murugiah},
+  title       = {Guide to Computer Security Log Management},
+  institution = {National Institute of Standards and Technology},
+  number      = {SP 800-92},
+  year        = {2006},
+  url         = {https://doi.org/10.6028/NIST.SP.800-92}
+}
+@techreport{nelson2025,
+  author      = {Nelson, Alexander and Rekhi, Sanjay and Souppaya, Murugiah and Scarfone, Karen},
+  title       = {Incident Response Recommendations and Considerations for Cybersecurity Risk Management:
+                 A {CSF} 2.0 Community Profile},
+  institution = {National Institute of Standards and Technology},
+  number      = {SP 800-61 Rev. 3},
+  year        = {2025},
+  url         = {https://doi.org/10.6028/NIST.SP.800-61r3}
+}
+@book{james2023,
+  author    = {James, Gareth and Witten, Daniela and Hastie, Trevor and Tibshirani, Robert and Taylor, Jonathan},
+  title     = {An Introduction to Statistical Learning with Applications in {Python}},
+  publisher = {Springer},
+  year      = {2023},
+  url       = {https://doi.org/10.1007/978-3-031-38747-0}
+}
+\end{filecontents*}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{babel}
+\babelprovide[main,import]{brazilian}
+\usepackage{microtype}
+\usepackage[a4paper,top=2.5cm,bottom=2.4cm,left=2.55cm,right=2.55cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx,caption}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xurl}
+\usepackage{hyperref}
+
+\definecolor{azul}{HTML}{174A71}
+\definecolor{cabecalhotabela}{HTML}{E8EFF4}
+\definecolor{fundocodigo}{HTML}{F4F7FA}
+\hypersetup{
+  colorlinks=true, linkcolor=azul, citecolor=azul, urlcolor=azul,
+  pdftitle={Aula 01. Conceitos básicos de cibersegurança e inteligência artificial},
+  pdfauthor={Osvaldo L. Santos-Pereira},
+  pdflang={pt-BR}
+}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Cibersegurança aplicada}
+\fancyhead[R]{\small Aula 01}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\bibsep}{4pt}
+\linespread{1.07}
+\renewcommand{\refname}{Referências}
+\renewcommand{\lstlistingname}{Código}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false,hypcap=false}
+\lstset{
+  language=Python, basicstyle=\small\ttfamily, keywordstyle=\color{azul}\bfseries,
+  backgroundcolor=\color{fundocodigo}, showstringspaces=false, keepspaces=true,
+  columns=fullflexible, breaklines=true, tabsize=4, frame=single,
+  rulecolor=\color{cabecalhotabela}, captionpos=b
+}
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\autoremail}{\href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}}
+\newcommand{\autororcid}{\href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}}
+
+\begin{document}
+
+{\large\bfseries Aula 01\par}
+\vspace{4pt}
+{\LARGE\bfseries Conceitos básicos de cibersegurança\\[2pt]
+e inteligência artificial\par}
+\vspace{6pt}
+{\large Da falha de autenticação à fila de revisão\par}
+\vspace{8pt}
+Osvaldo L. Santos-Pereira, PhD\footnote{E-mail \autoremail. ORCID \autororcid.}
+
+\subsection*{Situação de abertura}
+
+Às 08h05, termina uma janela de cinco minutos em que a conta A teve quatro falhas de
+autenticação. No mesmo serviço e intervalo, a conta B teve uma. A equipe pode revisar
+até 25 alertas por mil janelas. Qual delas merece revisão imediata? Que informação
+pediríamos para entender o que aconteceu?
+
+Ao fim da aula, o aluno deverá identificar o ativo protegido, explicar a passagem de um registro
+para um alerta e calcular o efeito de um limiar sobre a fila de revisão. O mesmo caso será
+resolvido em papel e em Python, com mil janelas sintéticas e dois critérios de sinalização.
+
+\subsection*{Roteiro de duas horas}
+
+{\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}P{1.8cm}P{2.5cm}Y@{}}
+\toprule
+\rowcolor{cabecalhotabela}
+\textbf{Minutos} & \textbf{Etapa} & \textbf{Atividade} \\
+\midrule
+0--10 & Abertura & Ler os dois registros e perguntar o que a equipe consegue observar. \\
+10--35 & Exposição & Definir os objetivos de segurança, risco, registro, alerta e incidente. \\
+35--65 & Demonstração & Fixar a unidade de análise, aplicar a regra e executar o código. \\
+65--105 & Prática & Calcular as métricas e decidir qual regra cabe na capacidade de revisão. \\
+105--120 & Discussão & Explicar os casos perdidos e indicar a próxima evidência da triagem. \\
+\bottomrule
+\end{tabularx}
+}
+
+\clearpage
+\section{O que se protege}
+\label{sec:conceitos}
+
+O \emph{ativo} é um recurso com valor para a organização. No exemplo, a conta dá acesso a um
+serviço interno, e tanto a conta quanto os dados e a operação do serviço têm valor. A
+\emph{autenticação} verifica a identidade alegada em uma tentativa de acesso. A
+\emph{autorização} determina quais operações a identidade reconhecida tem permissão para
+realizar. Podemos usar a mesma conta para discutir três objetivos de segurança. \citep{anderson2020,pascoe2024}
+
+\begin{minipage}{\linewidth}
+\captionof{table}{Objetivos de segurança no serviço usado como exemplo.}
+\label{tab:objetivos}
+{\small
+\renewcommand{\arraystretch}{1.19}
+\begin{tabularx}{\linewidth}{@{}P{3.4cm}Y@{}}
+\toprule
+\rowcolor{cabecalhotabela}
+\textbf{Objetivo} & \textbf{Aplicação ao serviço} \\
+\midrule
+Confidencialidade & Restringir a leitura dos registros e dados de conta às pessoas autorizadas. \\
+Integridade & Preservar a exatidão dos registros e controlar mudanças nas permissões. \\
+Disponibilidade & Manter o acesso ao serviço para quem precisa dele nos períodos de operação. \\
+\bottomrule
+\end{tabularx}
+}
+\end{minipage}
+
+As três propriedades da Tabela~\ref{tab:objetivos} podem ser afetadas por uma mesma decisão.
+Se uma regra encaminha muitas tentativas legítimas, a carga de revisão cresce. Se a operação
+também restringe acessos em resposta a esses alertas, é preciso avaliar o impacto sobre a
+disponibilidade e sobre o trabalho de quem usa o serviço. O exercício se concentra em gerar
+uma fila de revisão e quantificar essa carga.
+
+\subsection{Ameaça, vulnerabilidade e risco}
+
+Uma \emph{ameaça} é uma circunstância ou um evento com potencial de causar dano. O uso indevido
+da identidade de um colaborador é uma ameaça à conta e ao serviço. Uma \emph{vulnerabilidade} é
+uma fraqueza que pode contribuir para a realização da ameaça. Por exemplo, permissões antigas
+que permanecem vinculadas a uma conta após uma mudança de função são uma fraqueza no controle
+de acesso. O \emph{risco} resulta da combinação entre a possibilidade de uma consequência
+adversa e seu impacto no contexto da organização. \citep{anderson2020,pascoe2024}
+
+As quatro falhas da conta A são evidência de atividade de autenticação. Um erro de senha,
+uma integração com credenciais desatualizadas e uma tentativa de acesso indevido são
+hipóteses distintas para o mesmo sinal. O analista pode examinar o histórico da conta, as
+alterações recentes no serviço e o resultado das tentativas subsequentes antes de decidir
+pelo encaminhamento.
+
+\clearpage
+\section{Do registro à triagem}
+\label{sec:registros}
+
+Um \emph{evento} é uma ocorrência observável no sistema, como uma tentativa de acesso. O
+\emph{registro} é a representação dessa ocorrência, com informações como instante, serviço e
+resultado. Um \emph{alerta} é a sinalização emitida ao atender a um critério de detecção.
+Na \emph{triagem}, a equipe examina o alerta e outras evidências para definir prioridade
+e encaminhamento. A classificação como \emph{incidente} segue os critérios de resposta da
+organização e a evidência de impacto, comprometimento ou violação aplicável ao caso.
+\citep{kent2006,nelson2025}
+
+O \emph{Cybersecurity Framework} (CSF) 2.0 do \emph{National Institute of Standards and
+Technology} (NIST) situa o monitoramento contínuo e a análise de eventos adversos na
+função Detectar. O trabalho da aula ocupa esse trecho do processo. A decisão que resulta
+da investigação pode levar a ações da função Responder. \citep{pascoe2024,nelson2025}
+
+\subsection{A unidade de análise}
+
+Uma linha da base didática representa uma janela de cinco minutos por conta. Todos os
+instantes estão em Tempo Universal Coordenado (UTC). A contagem agrega as falhas daquela
+conta no intervalo. O rótulo \texttt{requer\_investigacao} representa o veredito retrospectivo
+do cenário sintético. Ele fica disponível para conferir os alertas depois de sua emissão.
+As duas primeiras janelas constam na Tabela~\ref{tab:exemplos}.
+
+\begin{minipage}{\linewidth}
+\captionof{table}{Janelas de exemplo no intervalo das 08h00 às 08h05.}
+\label{tab:exemplos}
+{\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}P{2.1cm}Yrc@{}}
+\toprule
+\rowcolor{cabecalhotabela}
+\textbf{Janela} & \textbf{Conta} & \textbf{Falhas} & \textbf{Requer investigação} \\
+\midrule
+J0001 & \texttt{conta\_001} (conta A) & 4 & 1 \\
+J0002 & \texttt{conta\_002} (conta B) & 1 & 0 \\
+\bottomrule
+\end{tabularx}
+}
+\end{minipage}
+
+\subsection{A regra de alerta}
+
+Para a janela \(i\), seja \(f_i\) a contagem de falhas. O escore \(s_i\) é a própria
+contagem. Para um limiar \(t\), a variável \(\widehat y_i(t)\) indica se a regra emite
+um alerta. A notação \(\mathbf{1}\{\cdot\}\) vale um quando a condição entre chaves
+é satisfeita e zero nos demais casos.
+\be
+  s_i=f_i,
+  \qquad
+  \widehat y_i(t)=\mathbf{1}\{s_i\geq t\}.
+  \label{eq:regra}
+\ee
+A Regra A fixa \(t=4\) e a Regra B fixa \(t=3\). Pela Equação~\eqref{eq:regra}, a conta A
+é sinalizada por ambos os limiares e a conta B fica abaixo dos dois. Uma janela com
+três falhas é sinalizada apenas pela Regra B. Essa faixa explica a diferença entre as
+duas filas de revisão.
+
+\clearpage
+\section{Como o Python conta os acertos e os erros}
+\label{sec:python}
+
+O script \texttt{analise\_autenticacao.py} monta mil janelas com 20 casos investigáveis.
+As frequências por faixa de falhas foram definidas para reproduzir o exercício do programa.
+O rótulo retrospectivo \(y_i\) vale um quando a janela requer investigação e zero para as
+demais. O Código~\ref{cod:avaliar} forma os pares \((y_i,\widehat y_i)\) e soma quantas
+vezes cada combinação ocorre. A expressão que produz o alerta é a tradução direta da
+Equação~\eqref{eq:regra}.
+
+\lstinputlisting[
+  linerange={INICIOREGRA-FIMREGRA},
+  rangeprefix={\#\ },
+  includerangemarker=false,
+  caption={Trecho de \texttt{analise\_autenticacao.py} usado para avaliar cada limiar.},
+  label={cod:avaliar}
+]{analise_autenticacao.py}
+
+Um verdadeiro positivo (VP) é um caso investigável sinalizado. Um falso positivo (FP) é
+uma janela sinalizada que dispensava investigação. Um falso negativo (FN) é um caso
+investigável que ficou abaixo do limiar. Um verdadeiro negativo (VN) é uma janela que
+dispensava investigação e permaneceu fora da fila. Somando VP e FP, obtemos o volume de
+alertas que a equipe precisa revisar.
+
+\clearpage
+\section{Comparação dos dois limiares}
+\label{sec:resultados}
+
+A precisão \(P(t)\) mede a fração de alertas que correspondiam a casos investigáveis.
+A sensibilidade \(S(t)\) mede a fração dos casos investigáveis que foram sinalizados.
+Se \(N\) é o número de janelas avaliadas, \(V_{1000}(t)\) expressa o volume da fila em
+alertas por mil janelas.
+\begin{align}
+  P(t) &= \frac{\mathrm{VP}(t)}{\mathrm{VP}(t)+\mathrm{FP}(t)},
+  \label{eq:precisao}\\
+  S(t) &= \frac{\mathrm{VP}(t)}{\mathrm{VP}(t)+\mathrm{FN}(t)},
+  \label{eq:sensibilidade}\\
+  V_{1000}(t) &= 1000\,
+    \frac{\mathrm{VP}(t)+\mathrm{FP}(t)}{N}.
+  \label{eq:volume}
+\end{align}
+As Equações~\eqref{eq:precisao} e~\eqref{eq:sensibilidade} usam denominadores diferentes.
+A primeira responde sobre a fila produzida e a segunda sobre todos os casos investigáveis.
+A Equação~\eqref{eq:volume} expressa os resultados na unidade da capacidade didática.
+Uma taxa com denominador zero fica indefinida.
+
+\input{assets/linhas_metricas.tex}
+\begin{minipage}{\linewidth}
+\captionof{table}{Resultados gerados pelo script para as mil janelas sintéticas.}
+\label{tab:metricas}
+{\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\linewidth}{@{}Yrrrrrrrr@{}}
+\toprule
+\rowcolor{cabecalhotabela}
+\textbf{Regra} & \textbf{Limiar} & \textbf{VP} & \textbf{FP} & \textbf{FN} & \textbf{VN}
+  & \textbf{Alertas} & \textbf{Precisão} & \textbf{Sensibilidade} \\
+\midrule
+\LinhasMetricas
+\bottomrule
+\end{tabularx}
+}
+\end{minipage}
+
+\medskip
+\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=.91\linewidth]{assets/comparacao_limiares.png}
+\captionof{figure}{A linha tracejada indica a capacidade de 25 alertas por mil janelas.
+Os segmentos mostram os alertas investigáveis e os falsos alertas.}
+\label{fig:comparacao}
+\end{minipage}
+\par\smallskip
+
+Na Tabela~\ref{tab:metricas} e na Figura~\ref{fig:comparacao}, a Regra A gera 20 alertas,
+incluindo 14 casos investigáveis. A Regra B gera 50 alertas, incluindo 18 casos investigáveis.
+Reduzir o limiar de quatro para três acrescenta 30 alertas, dos quais quatro correspondem
+aos casos que a Regra A perde. Os demais 26 consomem capacidade de revisão.
+
+\clearpage
+\section{Atividade de sala e resolução}
+\label{sec:atividade}
+
+\subsection{Qual regra cabe na fila?}
+
+Com capacidade para 25 revisões por mil janelas, escolha uma das regras da
+Tabela~\ref{tab:metricas}. Registre o número de alertas, os casos investigáveis
+sinalizados e os casos que ficaram abaixo do limiar. Refaça a escolha com capacidade
+para 50 revisões e com o objetivo de sinalizar o maior número de casos investigáveis.
+
+\textbf{Resolução.} Com 25 revisões, a Regra A utiliza 20 vagas, sinaliza 14 casos
+investigáveis e perde seis. Com 50 revisões, a Regra B utiliza toda a capacidade,
+sinaliza 18 dos 20 casos e perde dois. A sensibilidade de 90\% da Regra B descreve o
+conjunto de alertas emitidos. Se só 25 deles puderem ser revisados, o número de casos
+que chega à análise depende da ordem de atendimento.
+
+\subsection{O que uma acurácia alta esconde?}
+
+Considere uma regra de referência que classifica todas as janelas como dispensadas de
+investigação. A acurácia é a fração de classificações corretas entre todas as janelas.
+Calcule a acurácia dessa regra e o número de casos investigáveis que ela sinaliza.
+
+\textbf{Resolução.} A regra acerta 980 das mil janelas e atinge 98\% de acurácia.
+Ela gera zero alertas e deixa os 20 casos investigáveis de fora. A sensibilidade é
+zero e a precisão fica indefinida porque a fila está vazia. Ao comparar detectores,
+o relatório deve expor a prevalência, as métricas ligadas à classe de interesse e o
+volume de revisão. \citep{james2023}
+
+\subsection{O que o analista anotaria?}
+
+Redija uma nota de triagem com a conta, o intervalo, o sinal observado e uma próxima
+evidência para a conta A. Uma resposta adequada identifica \texttt{conta\_001}, registra
+quatro falhas entre 08h00 e 08h05 UTC e pede o resultado das tentativas seguintes e o
+histórico recente de acessos ao serviço. A hipótese deve ficar explicitada até que a
+equipe disponha das evidências para decidir pelo encaminhamento.
+
+\subsection{Ligação com inteligência artificial}
+
+Nesta aula, o analista especificou o escore da Equação~\eqref{eq:regra}. Em aprendizado
+supervisionado, os parâmetros do escore são ajustados com exemplos históricos rotulados.
+Em ambos os casos, a operação precisa definir como os escores viram alertas e medir o
+desempenho fora da etapa de ajuste. A próxima aula detalha os campos, as unidades e a
+origem dos registros que sustentam esse processo. \citep{james2023}
+
+\clearpage
+\begingroup
+\small
+\bibliographystyle{unsrtnat}
+\bibliography{\jobname}
+\endgroup
+
+\end{document}
