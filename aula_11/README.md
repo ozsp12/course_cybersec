@@ -1,18 +1,19 @@
-# Aula 11. Aprendizado de máquina para classificação 5
+# Aula 11. Laboratório 1. Detector de mensagens indesejadas
 
 Módulo II. Duração de duas horas.
 
 ## Descrição
 
-A aula compara partições estratificadas, por grupos e cronológicas. Introduz a calibração de probabilidades e a seleção de limiar em função dos custos de erro e da capacidade de revisar alertas.
+Comparar a referência por prevalência, *Naive Bayes* sobre contagens e regressão logística com frequência de termos ponderada pela frequência inversa nos documentos (*term frequency–inverse document frequency*, TF–IDF). Manter famílias de mensagens na mesma partição.
 
 ## Atividade e entrega
 
-A turma corrige uma divisão que distribui variantes da mesma campanha de spam por conjuntos diferentes. A entrega documenta a unidade de agrupamento, a regra de partição e o limiar fixado com os dados de validação.
+Selecionar o limiar na validação pelo custo de reter mensagens legítimas e deixar passar mensagens indesejadas. Entregar a matriz de confusão, a curva precisão–sensibilidade, as proporções no teste com intervalos de Wilson e o volume por mil mensagens.
 
 ## Leituras
 
-- James et al. (2023), *An Introduction to Statistical Learning with Applications in Python*. [DOI](https://doi.org/10.1007/978-3-031-38747-0)
-- scikit-learn, validação e separação de observações relacionadas. [Documentação](https://scikit-learn.org/stable/modules/cross_validation.html)
+- [Almeida e Hidalgo (2011), *Short Message Service* (SMS), conjunto *SMS Spam Collection*](https://doi.org/10.24432/C5CC84)
+- [Saito e Rehmsmeier (2015), curvas precisão–sensibilidade em bases desbalanceadas](https://doi.org/10.1371/journal.pone.0118432)
+- [Wilson (1927), intervalo para uma proporção binomial](https://doi.org/10.2307/2276774)
 
 [Programa do curso](../_programa/) · [Índice das aulas](../README.md)

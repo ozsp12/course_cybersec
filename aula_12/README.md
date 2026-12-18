@@ -1,18 +1,19 @@
-# Aula 12. Detector de spam baseado em aprendizado de máquina
+# Aula 12. Revisão e consolidação
 
 Módulo II. Duração de duas horas.
 
 ## Descrição
 
-O Laboratório 1 compara a referência de prevalência, o Naive Bayes sobre contagens e a regressão logística sobre TF–IDF. A unidade de análise é a mensagem e as famílias de textos permanecem na mesma partição.
+Auditar a avaliação de um detector de mensagens indesejadas desde a origem dos rótulos até a seleção do limiar. Examinar vazamento do vocabulário, dependência entre mensagens e uso do teste no ajuste.
 
 ## Atividade e entrega
 
-A turma ajusta os modelos no treino e seleciona um limiar na validação com custos didáticos para reter uma mensagem legítima e deixar spam passar. A entrega inclui a matriz de confusão, a curva precisão–sensibilidade, o volume de alertas por mil mensagens e uma discussão de cada tipo de erro.
+Ajustar o vocabulário somente no treino, reunir variantes da mesma campanha em uma única partição e escolher o limiar na validação. Entregar as três correções com justificativa. A atividade vale 15 pontos.
 
 ## Leituras
 
-- Almeida e Hidalgo (2011), *SMS Spam Collection*. [DOI](https://doi.org/10.24432/C5CC84)
-- Saito e Rehmsmeier (2015), avaliação de classificadores em bases desbalanceadas. [DOI](https://doi.org/10.1371/journal.pone.0118432)
+- [scikit-learn, recomendações sobre pré-processamento e vazamento](https://scikit-learn.org/stable/common_pitfalls.html)
+- [scikit-learn, avaliação com partições temporais e por grupos](https://scikit-learn.org/stable/modules/cross_validation.html)
+- [Arp et al. (2022), avaliação de aprendizado de máquina em segurança](https://www.usenix.org/conference/usenixsecurity22/presentation/arp)
 
 [Programa do curso](../_programa/) · [Índice das aulas](../README.md)

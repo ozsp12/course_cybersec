@@ -1,17 +1,18 @@
-# Aula 18. Introdução ao aprendizado profundo 1
+# Aula 18. Aprendizado profundo para sequências de eventos
 
 Módulo IV. Duração de duas horas.
 
 ## Descrição
 
-A aula apresenta pesos, viés, função de ativação, perda e gradiente. Uma janela de autenticação serve para explicar a passagem direta de um escore e a retropropagação dos gradientes durante o ajuste.
+Representar campos categóricos por vetores aprendidos, ou *embeddings*, e encadear os vetores em janelas ordenadas de comprimento fixo. Aplicar um *perceptron* multicamada à priorização de sequências de autenticação.
 
 ## Atividade e entrega
 
-A turma calcula à mão a saída de um neurônio que recebe a proporção de falhas e um desvio do horário habitual da conta. A entrega interpreta a contribuição de cada atributo e o papel da ativação.
+Comparar a rede e a regressão logística sob a mesma divisão temporal e capacidade de revisão. Entregar as curvas de aprendizagem e as taxas no teste, com os respectivos volumes de alertas.
 
 ## Leituras
 
-- Goodfellow, Bengio e Courville (2016), *Deep Learning*. [Livro](https://www.deeplearningbook.org/)
+- [Goodfellow, Bengio e Courville (2016), *Deep Learning*](https://www.deeplearningbook.org/)
+- [James et al. (2023), *An Introduction to Statistical Learning with Applications in Python*](https://doi.org/10.1007/978-3-031-38747-0)
 
 [Programa do curso](../_programa/) · [Índice das aulas](../README.md)

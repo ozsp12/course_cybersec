@@ -1,18 +1,19 @@
-# Aula 17. Detecção estática de arquivos maliciosos com aprendizado de máquina
+# Aula 17. Aprendizado de máquina adversarial
 
-Módulo III. Duração de duas horas.
+Módulo IV. Duração de duas horas.
 
 ## Descrição
 
-O Laboratório 2 formula a triagem de arquivos como classificação de atributos estáticos pré-extraídos. As tabelas didáticas representam lotes com tamanho, atributos estruturais agregados e rótulos simulados. O EMBER é a base de referência para a extensão.
+Situar evasão e envenenamento nas etapas de inferência e treinamento. Descrever o conhecimento e as capacidades do adversário. Distinguir mudanças no espaço de atributos de alterações realizáveis no objeto observado, no espaço do problema.
 
 ## Atividade e entrega
 
-A turma compara uma árvore rasa com a referência de prevalência. Escolhe, na validação, um limiar sob o teto didático de 5% de falsos positivos e mede a sensibilidade e a taxa observada em um lote posterior. A entrega justifica o encaminhamento de um alerta para análise.
+Analisar condições predefinidas de teste e a proveniência dos rótulos. Entregar uma matriz com as hipóteses, os sinais observáveis e os controles de integridade que sustentam a avaliação do detector.
 
 ## Leituras
 
-- Anderson e Roth (2018), EMBER e atributos estáticos de arquivos executáveis. [DOI](https://doi.org/10.48550/arXiv.1804.04637)
-- Saito e Rehmsmeier (2015), avaliação de classificadores em bases desbalanceadas. [DOI](https://doi.org/10.1371/journal.pone.0118432)
+- [Biggio e Roli (2018), *Wild Patterns*](https://doi.org/10.1016/j.patcog.2018.07.023)
+- [Vassilev et al. (2025), taxonomia de aprendizado de máquina adversarial](https://doi.org/10.6028/NIST.AI.100-2e2025)
+- [Arp et al. (2022), avaliação de aprendizado de máquina em segurança](https://www.usenix.org/conference/usenixsecurity22/presentation/arp)
 
 [Programa do curso](../_programa/) · [Índice das aulas](../README.md)

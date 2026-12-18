@@ -1,18 +1,19 @@
-# Aula 10. Aprendizado de máquina para classificação 4
+# Aula 10. Métricas sob desbalanceamento
 
 Módulo II. Duração de duas horas.
 
 ## Descrição
 
-A matriz de confusão organiza verdadeiros e falsos alertas e casos perdidos. A aula calcula precisão, sensibilidade, F1 e taxa de falsos positivos. A curva precisão–sensibilidade e a precisão média (AP) permitem examinar a qualidade da ordenação em bases com poucos positivos.
+Ler a matriz de confusão, a curva precisão–sensibilidade e a precisão média (*average precision*, AP). Construir intervalos binomiais de Wilson para as proporções e escolher limiares com custos de falsos positivos e falsos negativos.
 
 ## Atividade e entrega
 
-A turma compara dois limiares para a triagem de mensagens. A entrega mostra os denominadores das métricas, os alertas por mil mensagens e o número de mensagens legítimas que exigiriam revisão.
+Escolher um limiar na validação sob carga de revisão declarada. Entregar as contagens, os denominadores e os intervalos de confiança de 95% das proporções estimadas no teste.
 
 ## Leituras
 
-- James et al. (2023), *An Introduction to Statistical Learning with Applications in Python*. [DOI](https://doi.org/10.1007/978-3-031-38747-0)
-- Saito e Rehmsmeier (2015), avaliação de classificadores em bases desbalanceadas. [DOI](https://doi.org/10.1371/journal.pone.0118432)
+- [Saito e Rehmsmeier (2015), curvas precisão–sensibilidade em bases desbalanceadas](https://doi.org/10.1371/journal.pone.0118432)
+- [Wilson (1927), intervalo para uma proporção binomial](https://doi.org/10.2307/2276774)
+- [Axelsson (2000), taxa-base na detecção de intrusões](https://doi.org/10.1145/357830.357849)
 
 [Programa do curso](../_programa/) · [Índice das aulas](../README.md)

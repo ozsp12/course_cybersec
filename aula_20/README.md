@@ -1,18 +1,18 @@
-# Aula 20. Anomalias em redes
+# Aula 20. Engenharia social e indicadores de *phishing*
 
-Módulo IV. Duração de duas horas.
+Módulo V. Duração de duas horas.
 
 ## Descrição
 
-O Laboratório 3 trabalha com janelas de fluxos agregados. A turma caracteriza padrões por horário e compara um detector por desvio do perfil histórico com o Isolation Forest. Os períodos posteriores servem para avaliar a carga de revisão diante de mudanças no tráfego.
+Caracterizar engenharia social e *phishing* a partir de evidências registradas na triagem. Definir o endereço de um recurso na Web (*Uniform Resource Locator*, URL) como uma unidade possível de análise e documentar a proveniência dos indicadores disponíveis.
 
 ## Atividade e entrega
 
-A turma fixa na validação um orçamento didático de três alertas por dia em média e mede o volume no teste cronológico. A entrega examina um período de tráfego legítimo sinalizado e, quando há rótulos, inclui precisão e sensibilidade.
+Classificar fichas predefinidas de mensagens em confirmação, exclusão ou investigação pendente. Entregar a evidência que sustenta cada decisão, o rótulo e o campo que estava disponível no instante da triagem.
 
 ## Leituras
 
-- Liu, Ting e Zhou (2008), *Isolation Forest*. [DOI](https://doi.org/10.1109/ICDM.2008.17)
-- Maciá-Fernández et al. (2018), conjunto de fluxos de rede UGR’16. [DOI](https://doi.org/10.1016/j.cose.2017.11.004)
+- [Instituto Nacional de Padrões e Tecnologia dos Estados Unidos, definição de *phishing*](https://csrc.nist.gov/glossary/term/phishing)
+- [Nelson et al. (2025), recomendações para resposta a incidentes](https://doi.org/10.6028/NIST.SP.800-61r3)
 
 [Programa do curso](../_programa/) · [Índice das aulas](../README.md)

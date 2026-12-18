@@ -1,18 +1,18 @@
-# Aula 22. Classificação de indicadores de phishing
+# Aula 22. Modelos de linguagem na defesa e como superfície de ataque
 
 Módulo V. Duração de duas horas.
 
 ## Descrição
 
-O Laboratório 4 usa atributos tabulares simulados de endereços web (URLs) para priorizar destinos associados a mensagens suspeitas. A avaliação reserva domínios relacionados na mesma partição e trata os escores como insumo para a revisão.
+Usar modelos de linguagem de grande porte (*large language models*, LLMs) para sintetizar registros e enriquecer fichas de triagem. Examinar a injeção de instruções (*prompt injection*) segundo o *Open Worldwide Application Security Project* (OWASP).
 
 ## Atividade e entrega
 
-A turma compara a referência com a regressão logística e fixa na validação um limiar de entrada na fila e um limiar de prioridade alta. A entrega reporta a precisão e a sensibilidade da fila, o volume em cada faixa e a análise de um erro de priorização.
+Comparar as saídas de um conjunto de registros predefinido com fichas revisadas por analistas. Entregar a concordância com as evidências, os encaminhamentos indevidos, o volume de revisão e os limites de permissão para uso na triagem.
 
 ## Leituras
 
-- Mohammad e McCluskey (2012), *Phishing Websites*. [DOI](https://doi.org/10.24432/C51W2X)
-- scikit-learn, validação e separação de observações relacionadas. [Documentação](https://scikit-learn.org/stable/modules/cross_validation.html)
+- [*Open Worldwide Application Security Project* (OWASP), *Top 10 for Large Language Model Applications*, edição de 2025](https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/)
+- [Vassilev et al. (2025), taxonomia de aprendizado de máquina adversarial](https://doi.org/10.6028/NIST.AI.100-2e2025)
 
 [Programa do curso](../_programa/) · [Índice das aulas](../README.md)

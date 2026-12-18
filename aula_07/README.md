@@ -1,18 +1,18 @@
-# Aula 07. Aprendizado de máquina para classificação 1
+# Aula 07. Regressão logística, regularização e calibração
 
 Módulo II. Duração de duas horas.
 
 ## Descrição
 
-A aula usa o método dos *k* vizinhos mais próximos (k-NN) para estudar distâncias e fronteiras de decisão. Os atributos representam o número de falhas e o desvio em relação ao horário habitual de uma conta.
+Interpretar coeficientes e penalização na regressão logística. Avaliar calibração pela relação entre a probabilidade prevista e a frequência observada em cada faixa de escore.
 
 ## Atividade e entrega
 
-A turma visualiza a fronteira para dois valores de *k* e examina como a padronização ajustada no treino altera a vizinhança de dois eventos. A entrega explica qual atributo contribuiu mais para a distância em cada configuração.
+Ajustar a regressão regularizada e calibrar os escores em um intervalo posterior ao treinamento. Entregar curvas de calibração no teste reservado e propor um limiar compatível com a capacidade de triagem.
 
 ## Leituras
 
-- James et al. (2023), *An Introduction to Statistical Learning with Applications in Python*. [DOI](https://doi.org/10.1007/978-3-031-38747-0)
-- scikit-learn, recomendações sobre pré-processamento e vazamento. [Documentação](https://scikit-learn.org/stable/common_pitfalls.html)
+- [James et al. (2023), *An Introduction to Statistical Learning with Applications in Python*](https://doi.org/10.1007/978-3-031-38747-0)
+- [scikit-learn, calibração de probabilidades](https://scikit-learn.org/stable/modules/calibration.html)
 
 [Programa do curso](../_programa/) · [Índice das aulas](../README.md)

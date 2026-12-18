@@ -1,17 +1,18 @@
-# Aula 08. Aprendizado de máquina para classificação 2
+# Aula 08. Árvores e *gradient boosting*
 
 Módulo II. Duração de duas horas.
 
 ## Descrição
 
-A regressão logística atribui um escore a um evento de dispositivo. Uma árvore expressa a classificação por uma sequência de decisões sobre atributos. A aula introduz regularização e sobreajuste ao comparar essas representações.
+Explicar a partição de atributos em árvores de decisão e o ajuste sequencial de árvores em *gradient boosting*. Relacionar profundidade, taxa de aprendizado e número de iterações ao sobreajuste.
 
 ## Atividade e entrega
 
-A turma compara uma regressão logística e árvores com profundidades diferentes para priorizar eventos de dispositivos monitorados. A entrega confronta os erros de treino e validação na mesma partição e justifica a escolha de uma configuração.
+Comparar uma árvore rasa e um conjunto de árvores ajustado por *gradient boosting* nos mesmos recortes temporais. Entregar a comparação sob capacidade fixa, com análise de falsos alertas.
 
 ## Leituras
 
-- James et al. (2023), *An Introduction to Statistical Learning with Applications in Python*. [DOI](https://doi.org/10.1007/978-3-031-38747-0)
+- [James et al. (2023), *An Introduction to Statistical Learning with Applications in Python*](https://doi.org/10.1007/978-3-031-38747-0)
+- [Friedman (2001), *Greedy Function Approximation: A Gradient Boosting Machine*](https://doi.org/10.1214/aos/1013203451)
 
 [Programa do curso](../_programa/) · [Índice das aulas](../README.md)

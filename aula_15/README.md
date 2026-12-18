@@ -1,18 +1,18 @@
-# Aula 15. Aprendizado de máquina para agrupamento 2
+# Aula 15. Laboratório 2. Triagem estática de arquivos
 
 Módulo III. Duração de duas horas.
 
 ## Descrição
 
-A aula introduz o agrupamento por densidade (DBSCAN, *Density-Based Spatial Clustering of Applications with Noise*) em perfis de ativos com funções distintas. A análise acompanha as mudanças de vizinhança e a proporção de observações que ficam fora dos grupos.
+Classificar arquivos por vetores estáticos pré-extraídos, com foco em arquivos no formato executável portátil (*Portable Executable*, PE). Usar o conjunto de referência EMBER para examinar rótulos, lotes de coleta e a partição de teste.
 
 ## Atividade e entrega
 
-A turma compara DBSCAN e k-means em perfis simulados, registra a fração de pontos não agrupados e explicita seu tratamento na análise de silhueta quando há grupos válidos. A entrega discute a estabilidade dos grupos e a evidência que motivaria investigar um ativo.
+Comparar uma árvore rasa com a referência por prevalência e selecionar o limiar sob um teto de 5% para a taxa de falsos positivos na validação. Entregar a sensibilidade, a taxa de falsos positivos e o volume de alertas no lote posterior, com seus denominadores.
 
 ## Leituras
 
-- Ester et al. (1996), artigo original sobre DBSCAN. [AAAI](https://aaai.org/papers/kdd96-037-a-density-based-algorithm-for-discovering-clusters-in-large-spatial-databases-with-noise/)
-- James et al. (2023), *An Introduction to Statistical Learning with Applications in Python*. [DOI](https://doi.org/10.1007/978-3-031-38747-0)
+- [Anderson e Roth (2018), conjunto de referência EMBER](https://arxiv.org/abs/1804.04637)
+- [Saito e Rehmsmeier (2015), curvas precisão–sensibilidade em bases desbalanceadas](https://doi.org/10.1371/journal.pone.0118432)
 
 [Programa do curso](../_programa/) · [Índice das aulas](../README.md)

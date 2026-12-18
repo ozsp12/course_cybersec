@@ -1,18 +1,18 @@
-# Aula 04. Introdução à ciência de dados 1
+# Aula 04. Exploração e grafo de autenticação
 
 Módulo I. Duração de duas horas.
 
 ## Descrição
 
-A aula formula uma pergunta sobre o volume de falhas de autenticação e define a população, a unidade de análise, os atributos e a prevalência de eventos de interesse. Medianas, quantis e distribuições ajudam a caracterizar a atividade por conta e horário.
+Caracterizar contagens de autenticação por distribuições, quantis e sazonalidade. Representar eventos em um grafo bipartido conta–máquina e usar vínculos observados para investigar hipóteses de movimentação lateral.
 
 ## Atividade e entrega
 
-A turma compara janelas de acesso e localiza um pico de falhas em uma série simulada. A entrega apresenta um gráfico com as unidades de medida, descreve o padrão de referência e formula uma hipótese verificável para o pico.
+Comparar a frequência de vínculos em períodos de referência e de análise. Entregar o grafo, as distribuições por horário e uma interpretação de um vínculo raro. A extensão usa a telemetria anonimizada de autenticação do Los Alamos National Laboratory.
 
 ## Leituras
 
-- James et al. (2023), *An Introduction to Statistical Learning with Applications in Python*. [DOI](https://doi.org/10.1007/978-3-031-38747-0)
-- Kent e Souppaya (2006), *Guide to Computer Security Log Management*. [DOI](https://doi.org/10.6028/NIST.SP.800-92)
+- [James et al. (2023), *An Introduction to Statistical Learning with Applications in Python*](https://doi.org/10.1007/978-3-031-38747-0)
+- [Kent (2015), *Comprehensive, Multi-Source Cyber-Security Events*](https://doi.org/10.17021/1179829)
 
 [Programa do curso](../_programa/) · [Índice das aulas](../README.md)

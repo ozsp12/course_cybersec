@@ -1,18 +1,19 @@
-# Aula 16. Aprendizado de máquina para redução de dimensionalidade
+# Aula 16. Deriva temporal e avaliação realista
 
-Módulo III. Duração de duas horas.
+Módulo IV. Duração de duas horas.
 
 ## Descrição
 
-A análise de componentes principais (PCA) projeta medidas de tráfego em direções ordenadas pela variância explicada. A aula examina como contagens de conexões, volumes e outras medidas correlacionadas contribuem para as componentes.
+Examinar mudanças na prevalência, nos atributos e na relação entre atributos e rótulos. Relacionar o viés temporal e espacial aos resultados de detectores de *malware* e ao desempenho de detectores de rede fora do ambiente de desenvolvimento.
 
 ## Atividade e entrega
 
-A turma projeta agregados de rede com e sem padronização e localiza uma janela rara nas duas representações. A entrega apresenta o gráfico, a variância retida e uma limitação da leitura visual para fins de triagem.
+Treinar em períodos iniciais e congelar o modelo e o limiar. Entregar curvas da sensibilidade e do volume de alertas por mil observações, $V_{1000}$, ao longo dos períodos posteriores, com prevalência e denominadores por período.
 
 ## Leituras
 
-- James et al. (2023), *An Introduction to Statistical Learning with Applications in Python*. [DOI](https://doi.org/10.1007/978-3-031-38747-0)
-- scikit-learn, recomendações sobre pré-processamento e vazamento. [Documentação](https://scikit-learn.org/stable/common_pitfalls.html)
+- [Pendlebury et al. (2019), viés espacial e temporal na classificação de *malware*](https://www.usenix.org/conference/usenixsecurity19/presentation/pendlebury)
+- [Sommer e Paxson (2010), *Outside the Closed World*](https://doi.org/10.1109/SP.2010.25)
+- [Arp et al. (2022), avaliação de aprendizado de máquina em segurança](https://www.usenix.org/conference/usenixsecurity22/presentation/arp)
 
 [Programa do curso](../_programa/) · [Índice das aulas](../README.md)
